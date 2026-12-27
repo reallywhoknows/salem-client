@@ -309,17 +309,6 @@ public class OptWnd2 extends Window {
 		    super.changed(val);
 		    Config.show_madness_icon = val;
 		    Utils.setprefb("show_madness_icon", val);
-		    GameUI gui = this.ui.gui;
-		    if(val) {
-			if(gui.madness == null)
-			    gui.madness = new MadnessIcon(Coord.z, gui);
-		    } else {
-			if(gui.madness != null) {
-			    gui.madness.destroy();
-			    gui.madness = null;
-			}
-		    }
-		    gui.resize(gui.sz);
 		}
 	    }.a = Config.show_madness_icon;
             

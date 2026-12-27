@@ -55,7 +55,6 @@ public class GameUI extends ConsoleHost implements Console.Directory {
     public MenuGrid menu;
     public CraftWnd craftwnd;
     public Tempers tm;
-    public MadnessIcon madness;
     public Widget gobble;
     public MapView map;
     public LocalMiniMap mmap;
@@ -139,8 +138,6 @@ public class GameUI extends ConsoleHost implements Console.Directory {
 	new Bufflist(new Coord(80, 60), this);
 	equipProxy = new EquipProxyWdg(new Coord(80, 2), new int[]{6, 7, 9, 14, 5, 4}, this);
 	tm = new Tempers(Coord.z, this);
-	if(Config.show_madness_icon)
-	    madness = new MadnessIcon(Coord.z, this);
 	chat = new ChatUI(Coord.z, 0, this);
 	syslog = new ChatUI.Log(chat, "System");
 	ui.cons.out = new java.io.PrintWriter(new java.io.Writer() {
@@ -727,8 +724,7 @@ public class GameUI extends ConsoleHost implements Console.Directory {
 	    }
 	} else if(msg == "ins") {
 	    tm.updinsanity((Integer)args[0]);
-	    if(madness != null)
-	        madness.update((Integer)args[0]);
+	    MadnessIcon.level = Utils.clip((Integer)args[0], 0, 9);
 	} else if(msg == "stm") {
 	    int[] n = new int[4];
 	    for(int i = 0; i < 4; i++)
@@ -1326,8 +1322,6 @@ public class GameUI extends ConsoleHost implements Console.Directory {
 	this.sz = sz;
 	menu.c = sz.sub(menu.sz);
 	tm.c = new Coord((sz.x - tm.sz.x) / 2, 0);
-	if(madness != null)
-	    madness.c = new Coord((sz.x - madness.sz.x) / 2, tm.sz.y + 4);
 	chat.move(new Coord(mainmenu.sz.x, sz.y));
 	chat.resize(sz.x - chat.c.x - menu.sz.x);
 	if(gobble != null)

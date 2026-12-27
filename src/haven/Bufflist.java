@@ -53,6 +53,10 @@ public class Bufflist extends Widget {
 	int i = 0;
 	int w = frame.sz().x + margin;
 	long now = System.currentTimeMillis();
+	if(Config.show_madness_icon) {
+	    MadnessIcon.draw(g, new Coord(0, 0));
+	    i = 1;
+	}
 	synchronized(ui.sess.glob.buffs) {
 	    for(Buff b : ui.sess.glob.buffs.values()) {
 		if(!b.major)
@@ -99,6 +103,11 @@ public class Bufflist extends Widget {
 	    hoverstart = now;
 	int i = 0;
 	int w = frame.sz().x + margin;
+	if(Config.show_madness_icon) {
+	    if(c.isect(new Coord(0, 0), frame.sz()))
+	        return(MadnessIcon.tooltip());
+	    i = 1;
+	}
 	synchronized(ui.sess.glob.buffs) {
 	    for(Buff b : ui.sess.glob.buffs.values()) {
 		if(!b.major)
