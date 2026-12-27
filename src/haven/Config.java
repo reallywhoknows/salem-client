@@ -76,6 +76,7 @@ public class Config {
     public static String pluginfolder = System.getProperty("user.home")+"/Salem/plugins";
     public static String version;
     public static boolean show_tempers = Utils.getprefb("show_tempers", false);
+    public static boolean show_madness_icon = Utils.getprefb("show_madness_icon", true);
     public static boolean store_map = Utils.getprefb("store_map", true);
     public static boolean radar_icons = Utils.getprefb("radar_icons", true);
     public static boolean autoopen_craftwnd = Utils.getprefb("autoopen_craftwnd", false);
