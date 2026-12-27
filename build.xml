@@ -121,6 +121,17 @@
 				<include name="builtin-res.jar" />
 			</fileset>
 		</copy>
+		<!-- JOGL/gluegen native libraries. These must sit next to
+		     jogl-all.jar / gluegen-rt.jar in the build directory: JOGL's
+		     JNILibLoaderBase looks for "<base>-natives-<platform>.jar"
+		     beside the jar owning the class, and extracts the .so/.dll
+		     from it at runtime. Without them the client dies with
+		     UnsatisfiedLinkError ("Can't load library: libgluegen-rt.so")
+		     before the login screen appears. All platforms are copied so
+		     the build output runs on Windows and Linux alike. -->
+		<copy todir="build">
+			<fileset dir="lib/jogl-natives" />
+		</copy>
 	</target>
 
 	<target name="deftgt" depends="jars, appletview" />
