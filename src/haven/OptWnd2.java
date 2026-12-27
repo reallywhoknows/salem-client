@@ -998,6 +998,16 @@ public class OptWnd2 extends Window {
                 }
                 {tooltip = Text.render("If checked, will automatically select single item menus if CTRL is pressed when menu is opened.");}
             }.a = Config.singleItemCTRLChoose;
+
+            (new CheckBox(new Coord(0, y+=25), tab, "Crop Stage Text"){
+                @Override
+                public void changed(boolean val) {
+                    super.changed(val);
+                    Config.cropstage = val;
+                    Utils.setprefb("cropstage", val);
+                }
+                {tooltip = Text.render("Displays the numerical growth stage over crops and farm plants.");}
+            }).a = Config.cropstage;
         }
         
 	//new Frame(new Coord(-10, 20), new Coord(420, 330), this);

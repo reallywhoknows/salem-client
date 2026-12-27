@@ -351,6 +351,14 @@ public class Gob implements Sprite.Owner, Skeleton.ModOwner, Rendered {
 	KinInfo ki = getattr(KinInfo.class);
 	if(ki != null)
 	    rl.add(ki.fx, null);
+	if(Config.cropstage && rd != null && rd.res != null) {
+	    Resource cropres = rd.res.get();
+	    if((cropres != null) && cropres.name.contains("terobjs/plants/")) {
+	        int stage = CropStageLabel.computestage(cropres, rd.sdt);
+	        if(stage > 0)
+		    rl.add(new CropStageLabel(this, stage), null);
+	    }
+	}
 	return(false);
     }
 
