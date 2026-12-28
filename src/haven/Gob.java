@@ -351,12 +351,24 @@ public class Gob implements Sprite.Owner, Skeleton.ModOwner, Rendered {
 	KinInfo ki = getattr(KinInfo.class);
 	if(ki != null)
 	    rl.add(ki.fx, null);
-	if(Config.cropstage && rd != null && rd.res != null) {
-	    Resource cropres = rd.res.get();
-	    if((cropres != null) && cropres.name.contains("terobjs/plants/")) {
-	        int stage = CropStageLabel.computestage(cropres, rd.sdt);
-	        if(stage > 0)
-		    rl.add(new CropStageLabel(this, stage), null);
+	if((rd != null) && (rd.res != null)) {
+	    Resource cropres = null;
+	    try { cropres = rd.res.get(); } catch(Throwable e) { }
+	    if(cropres != null) {
+		String cname = cropres.name;
+		boolean isfield = cname.contains("terobjs/field");
+		boolean isplant = cname.contains("terobjs/plants/");
+		boolean loose = (!isfield && !isplant) && (cname.contains("plant") || cname.contains("farm") || cname.contains("crop") || cname.contains("herb"));
+		if(isfield || isplant || loose) {
+		    int stage = 0;
+		    if(isfield)
+			stage = CropStageLabel.fieldstage(this, rd.sdt);
+		    else if(isplant)
+			stage = CropStageLabel.computestage(cropres, rd.sdt);
+		    if(Config.cropstage && (stage > 0))
+			rl.add(new CropStageLabel(this, stage, isfield ? 14.0f : CropStageLabel.height), null);
+		    CropStageLabel.diag(this, cname, rd.spr, rd.sdt, stage, isfield || isplant);
+		}
 	    }
 	}
 	return(false);
